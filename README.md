@@ -119,3 +119,11 @@ migrations/
 history/
   <year>.txt       krappe.fi/history archive, one file per year
 ```
+
+## Updates and deployment
+
+Automatic. [Renovate](renovate.json) opens a PR for every dependency update
+and merges it once [CI](.github/workflows/ci.yml) passes. Every merge to
+`main` is tested, built as a static musl binary and sent to the host, where
+it's installed, checked to stay up, and rolled back if it doesn't (the
+workflow then fails). Re-run a deploy from the Actions tab (`ci`, "Run workflow").
