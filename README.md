@@ -122,8 +122,10 @@ history/
 
 ## Updates and deployment
 
-Automatic. [Renovate](renovate.json) opens a PR for every dependency update
-and merges it once [CI](.github/workflows/ci.yml) passes. Every merge to
-`main` is tested, built as a static musl binary and sent to the host, where
-it's installed, checked to stay up, and rolled back if it doesn't (the
+Automatic. [Renovate](renovate.json) opens a PR for dependency updates once a
+release is a week old (security fixes at once), and merges minor and patch
+updates when [CI](.github/workflows/ci.yml) passes; major versions wait for a
+person. Every merge to `main` is tested, built as a static musl binary in a job
+without secrets, and handed to a separate deploy job that sends it to the host,
+where it's installed, checked to stay up, and rolled back if it doesn't (the
 workflow then fails). Re-run a deploy from the Actions tab (`ci`, "Run workflow").
